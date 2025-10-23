@@ -1,5 +1,9 @@
-import app from "./app.js";
+import app from "./app.js"
+import dotenv from "dotenv";
+dotenv.config();
 
-app.listen(3000, () => {
-	console.log("PORT running on 3000");
+const port = 3000;
+
+app.listen(port, () => {
+	console.log(`PORT running on ${port}`);
 });
