@@ -2,7 +2,7 @@ CREATE TYPE user_role AS ENUM ('seeker', 'recruiter');
 
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 
-CREATE TABLE User (
+CREATE TABLE users (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     first_name VARCHAR(250) NOT NULL,
     last_name VARCHAR(250) NOT NULL,
@@ -18,6 +18,6 @@ CREATE TABLE Job (
     description TEXT NOT NULL,
     location VARCHAR(255) NOT NULL,
     company VARCHAR(255) NOT NULL,
-    recruiter_id UUID NOT NULL REFERENCES User(id) ON DELETE CASCADE,
+    recruiter_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
