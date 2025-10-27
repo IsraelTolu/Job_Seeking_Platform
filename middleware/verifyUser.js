@@ -1,8 +1,8 @@
-import { findUserById } from "../models/user"
+import { findUserById } from "../models/user.js"
 export const verifyUser = (allowedRoles = []) => {
     return async (req, res, next) => {
         try {
-            const userId = req.user.user_id;
+            const userId = req.user.user_id.id;
             if(!userId) {
                 return res.status(401).json({ message: "Unauthorized: No user ID found in token" });
             }

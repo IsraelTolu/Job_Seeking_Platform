@@ -1,8 +1,8 @@
 import jwt from "jsonwebtoken";
 import { validationResult } from "express-validator";
-import bcrypt from "bcryptjs";
 import { createUser ,findUserByEmail} from "../models/user.js";
 import { jwtToken } from "../utils/jwt-helper.js";
+import bcrypt from 'bcryptjs'
 
 const saltRounds = 10;
 
