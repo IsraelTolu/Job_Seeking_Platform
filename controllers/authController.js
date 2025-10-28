@@ -61,7 +61,6 @@ export const Login = async (req, res) => {
 			secure: true,
 		});
 
-		// ✅ Send one clean response
 		return res.status(200).json({
 			message: "Logged in successfully",
 			accessToken: tokens.accessToken,

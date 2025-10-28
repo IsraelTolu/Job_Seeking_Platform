@@ -1,4 +1,4 @@
-import { getAllJobs,createJob, updateJob } from "../models/Job.js";
+import { getAllJobs,createJob, updateJob, deleteJob, getAllAvailableJobs } from "../models/Job.js";
 
 export const getAllJobsRecruiter = async (req, res) => {
 	try {
@@ -62,3 +62,25 @@ export const editJob = async (req, res) => {
 		res.status(500).json({error: "failed to update job"})
 	}
 }
+
+
+export const removeJob = async () => {
+	try {
+		const { id } = req.params
+		const recruiterId = req.user.user_id.id
+		const deletedJob = await deleteJob(id, recruiterId);
+		if (!deletedJob) {
+			res.status(404).json({message:"Job not found or you are unauthorised to do this"})
+		}
+
+	}
+	catch (err) {
+		console.error(err);
+		res.status(500).json({error:"failed to delete job"})
+	}
+}
+
+export const getAvailableJobs = async (req,res) => {
+	const availableJobs = await getAllAvailableJobs()
+	return res.status(200).json({message:"These are all the available jobs",availableJobs })
+} 
