@@ -1,5 +1,4 @@
-import { getAllJobs,createJob, updateJob, deleteJob, getAllAvailableJobs } from "../models/Job.js";
-
+import { getAllJobs,createJob, updateJob, deleteJob, getAllAvailableJobs, getJobById } from "../models/Job.js";
 export const getAllJobsRecruiter = async (req, res) => {
 	try {
 		const recruiterId = req.user.user_id.id;
@@ -64,23 +63,38 @@ export const editJob = async (req, res) => {
 }
 
 
-export const removeJob = async () => {
-	try {
-		const { id } = req.params
-		const recruiterId = req.user.user_id.id
-		const deletedJob = await deleteJob(id, recruiterId);
-		if (!deletedJob) {
-			res.status(404).json({message:"Job not found or you are unauthorised to do this"})
-		}
-
-	}
-	catch (err) {
-		console.error(err);
-		res.status(500).json({error:"failed to delete job"})
-	}
+export const removeJob = async (req, res) => {
+        try {
+                const { id } = req.params
+                const recruiterId = req.user.user_id.id
+                const deletedJob = await deleteJob(id, recruiterId);
+                if (!deletedJob) {
+                        return res.status(404).json({message:"Job not found or you are unauthorised to do this"})
+                }
+                return res.status(200).json({message:"Job deleted successfully"})
+        }
+        catch (err) {
+                console.error(err);
+                res.status(500).json({error:"failed to delete job"})
+        }
 }
 
 export const getAvailableJobs = async (req,res) => {
-	const availableJobs = await getAllAvailableJobs()
-	return res.status(200).json({message:"These are all the available jobs",availableJobs })
-} 
+        const { search, location } = req.query;
+        const availableJobs = await getAllAvailableJobs(search, location)
+        return res.status(200).json({message:"These are all the available jobs",availableJobs })
+}
+
+export const getSingleJob = async (req, res) => {
+        try {
+                const { id } = req.params;
+                const job = await getJobById(id);
+                if (!job) {
+                        return res.status(404).json({ message: "Job not found" });
+                }
+                return res.status(200).json({ message: "Job found", job });
+        } catch (err) {
+                console.error(err);
+                return res.status(500).json({ message: "server error" });
+        }
+};

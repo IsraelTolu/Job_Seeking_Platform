@@ -66,13 +66,38 @@ export const deleteJob = async (jobId, recruiterId) => {
 	}
 };
 
-export const getAllAvailableJobs = async () => {
-	try {
-		const result = await pool.query("SELECT * FROM job ORDER BY created_at")
-		return result.rows;
-	}
-	catch(err){
-		console.error(err)
-		throw err
-	}
+export const getAllAvailableJobs = async (search, location) => {
+        try {
+                let query = "SELECT * FROM job WHERE 1=1";
+                const params = [];
+
+                if (search) {
+                        params.push(`%${search}%`);
+                        query += ` AND (title ILIKE $${params.length} OR company ILIKE $${params.length})`;
+                }
+
+                if (location) {
+                        params.push(`%${location}%`);
+                        query += ` AND location ILIKE $${params.length}`;
+                }
+
+                query += " ORDER BY created_at DESC";
+
+                const result = await pool.query(query, params);
+                return result.rows;
+        }
+        catch(err){
+                console.error(err)
+                throw err
+        }
 }
+
+export const getJobById = async (jobId) => {
+        try {
+                const result = await pool.query("SELECT * FROM job WHERE id = $1", [jobId]);
+                return result.rows[0];
+        } catch (err) {
+                console.error(err);
+                throw err;
+        }
+};

@@ -33,3 +33,16 @@ export const findUserById = async (id) => {
         throw err;
     }
 }
+
+export const updateUserProfile = async (id, firstName, lastName) => {
+    try {
+        const result = await pool.query(
+            'UPDATE users SET first_name = $1, last_name = $2 WHERE id = $3 RETURNING id, first_name, last_name, email, role',
+            [firstName, lastName, id]
+        );
+        return result.rows[0];
+    } catch (err) {
+        console.error(err);
+        throw err;
+    }
+};

@@ -1,2 +1,6 @@
 node_modules
 .env
+add-admin-role.js
+verify-table.js
+setup-applications-table.js
+routes/verify-table.js

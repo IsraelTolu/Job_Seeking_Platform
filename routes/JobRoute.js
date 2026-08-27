@@ -2,11 +2,12 @@ import express from "express";
 import { authenticateToken } from "../middleware/auth.js";
 import { verifyUser } from "../middleware/verifyUser.js";
 import {
-	createJobs,
-	editJob,
-	getAllJobsRecruiter,
-	getAvailableJobs,
-	removeJob,
+    createJobs,
+    editJob,
+    getAllJobsRecruiter,
+    getAvailableJobs,
+    removeJob,
+    getSingleJob,
 } from "../controllers/JobController.js";
 
 const router = express.Router();
@@ -47,6 +48,5 @@ router.delete(
 //get all available recruiting job
  
 router.get("/", authenticateToken, verifyUser(["seeker", "recruiter"]), getAvailableJobs)
-
-
+router.get("/:id", authenticateToken, verifyUser(["seeker", "recruiter"]), getSingleJob)
 export default router;
