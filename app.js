@@ -11,7 +11,7 @@ const app = express();
 
 //middleware to allow requests from the frontend
 app.use(cors({
-  origin: "http://localhost:5173",
+  origin: ["http://localhost:5173", "https://joblink-frontend-lac.vercel.app"],
   credentials: true,
 }));
 
